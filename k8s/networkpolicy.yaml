@@ -1,0 +1,15 @@
+# Default-deny for the app pod; allow ingress only on 8080 from the same namespace. No egress.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: signed-app
+  namespace: demo
+spec:
+  podSelector:
+    matchLabels: {app: signed-app}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector: {}
+      ports:
+        - {protocol: TCP, port: 8080}

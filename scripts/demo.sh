@@ -19,4 +19,5 @@ echo ">> Unsigned image (expect DENY):"
 kubectl -n demo run unsigned --image=nginx:1.27 || true
 
 echo ">> Signed image from this repo (expect ALLOW):"
-sed "s#IMAGE_PLACEHOLDER#ghcr.io/${REPO_LC}:latest#" k8s/deployment.yaml | kubectl apply -f -
+kubectl apply -f k8s/networkpolicy.yaml
+sed -E "s#image: ghcr.io/example/signed-app:[^ ]+.*#image: ghcr.io/${REPO_LC}:latest#" k8s/deployment.yaml | kubectl apply -f -

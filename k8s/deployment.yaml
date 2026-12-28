@@ -14,10 +14,12 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: app
-          image: IMAGE_PLACEHOLDER
+          image: ghcr.io/example/signed-app:1.0.0@sha256:0000000000000000000000000000000000000000000000000000000000000000  # placeholder, replaced by scripts/demo.sh
           ports: [{containerPort: 8080}]
           readinessProbe:
             httpGet: {path: /healthz, port: 8080}
