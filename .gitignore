@@ -1,0 +1,9 @@
+.env
+.env.*
+*.pem
+*.key
+*.tfvars
+*.tfstate*
+kubeconfig*
+.DS_Store
+sbom*.json

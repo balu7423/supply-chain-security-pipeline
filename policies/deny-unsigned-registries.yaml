@@ -1,0 +1,19 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: restrict-image-registries
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: only-ghcr-in-demo
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaces: [demo]
+      validate:
+        message: "Images in 'demo' must come from ghcr.io."
+        pattern:
+          spec:
+            containers:
+              - image: "ghcr.io/*"

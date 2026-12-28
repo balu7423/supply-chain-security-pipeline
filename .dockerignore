@@ -1,0 +1,7 @@
+.git
+.github
+docs
+policies
+scripts
+*.md
+.env*
