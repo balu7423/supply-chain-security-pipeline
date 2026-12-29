@@ -40,6 +40,10 @@ cluster -> Kyverno verifyImages: only images signed by this repo's ci.yml on mai
    ```
    CI signs with the classic signature layout (a `.sig` tag in the registry). With cosign 3.x, pass `--new-bundle-format=false` or verification reports "no matching signatures exist". The flag is deprecated, so a future version of this repo will move signing to the bundle format.
 
+## What went wrong along the way
+
+The build surfaced real problems (outdated toolchain CVEs, IaC findings, an action tag removal, a cosign format mismatch, a Kyverno API removal, DNS and architecture issues). Each is written up with symptom, diagnosis and fix in [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
+
 ## Design notes
 
 See [ADR 0001](docs/adr/0001-keyless-signing.md). Workflow permissions are least-privilege per job. Third-party actions use version tags. For stricter setups, pin them to commit SHAs (Dependabot can maintain these).
