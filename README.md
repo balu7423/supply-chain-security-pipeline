@@ -35,8 +35,10 @@ cluster -> Kyverno verifyImages: only images signed by this repo's ci.yml on mai
    ```
    cosign verify ghcr.io/<owner>/<repo>:latest \
      --certificate-identity-regexp '^https://github.com/<owner>/<repo>/' \
-     --certificate-oidc-issuer https://token.actions.githubusercontent.com
+     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+     --new-bundle-format=false
    ```
+   CI signs with the classic signature layout (a `.sig` tag in the registry). With cosign 3.x, pass `--new-bundle-format=false` or verification reports "no matching signatures exist". The flag is deprecated, so a future version of this repo will move signing to the bundle format.
 
 ## Design notes
 

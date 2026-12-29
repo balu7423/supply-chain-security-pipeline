@@ -1,19 +1,19 @@
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+# In the "demo" namespace, only images from ghcr.io are allowed.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
 metadata:
   name: restrict-image-registries
 spec:
-  validationFailureAction: Enforce
-  rules:
-    - name: only-ghcr-in-demo
-      match:
-        any:
-          - resources:
-              kinds: [Pod]
-              namespaces: [demo]
-      validate:
-        message: "Images in 'demo' must come from ghcr.io."
-        pattern:
-          spec:
-            containers:
-              - image: "ghcr.io/*"
+  validationActions: [Deny]
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: demo
+    resourceRules:
+      - apiGroups: ['']
+        apiVersions: ['v1']
+        operations: ['CREATE', 'UPDATE']
+        resources: ['pods']
+  validations:
+    - expression: "object.spec.containers.all(c, c.image.startsWith('ghcr.io/'))"
+      message: "Images in 'demo' must come from ghcr.io."

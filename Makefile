@@ -10,4 +10,5 @@ scan: build
 demo:
 	./scripts/demo.sh
 clean:
-	kind delete cluster --name supply-chain
+	kind delete cluster --name supply-chain --kubeconfig $(HOME)/.kube/supply-chain-kind.yaml
+	rm -f $(HOME)/.kube/supply-chain-kind.yaml
